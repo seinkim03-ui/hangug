@@ -1,0 +1,138 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html, body {
+  font-family: 'Pretendard', 'Inter', system-ui, sans-serif;
+  background: linear-gradient(180deg, #121212, #1c1c1c);
+  color: #fff;
+  max-width: 430px;
+  margin: 0 auto;
+}
+button {
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 언어 바 */
+.lang-bar {
+  position: sticky;
+  top: 0;
+  background: #1e1e1e;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.5rem 0;
+  z-index: 100;
+}
+.lang-btn {
+  color: #bbb;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+}
+.lang-btn.active {
+  background: #ff7043;
+  color: #fff;
+}
+
+/* 히어로 카드 */
+.hero-card {
+  background: linear-gradient(145deg, #ff8a50, #ff5252);
+  border-radius: 24px;
+  padding: 2rem 1rem;
+  text-align: center;
+  margin: 1rem;
+  box-shadow: 0 4px 20px rgba(255, 100, 50, 0.4);
+}
+.hero-card .subtitle {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.hero-card .hero-icon {
+  width: 120px;
+  height: auto;
+  margin: 1rem auto;
+  display: block;
+}
+.hero-card .title {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+.hero-card .description {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+/* 마스코트 안내 */
+.mascot-section {
+  background: #222;
+  border-radius: 24px;
+  margin: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+.mascot-img {
+  width: 140px;
+  margin-bottom: 1rem;
+}
+.mascot-text p {
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* 정보 섹션 */
+.info-card {
+  background: #fafafa;
+  color: #121212;
+  border-radius: 24px;
+  margin: 1rem;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* 하단 네비 */
+.bottom-nav {
+  margin: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.nav-item {
+  background: #2a2a2a;
+  padding: 1rem;
+  border-radius: 9999px;
+  font-size: 1rem;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.nav-item .arrow {
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+/* Interaction */
+.nav-item:active {
+  transform: scale(0.98);
+}
+:focus-visible {
+  outline: 2px solid #ff7043;
+  outline-offset: 4px;
+}
+
+/* Remove tap highlight */
+body {
+  -webkit-tap-highlight-color: transparent;
+}
