@@ -1,0 +1,70 @@
+const i18n = {
+  ko: {
+    subtitle: "이야기 구슬 첫 코스",
+    title: "화령전",
+    desc: "공방 거리는 행궁동 벽화 마을에 포함된 '아티스트 거리' 입니다. 공방 거리에는 수많은 체험 요소와 작품들이 있답니다! 투어를 통해 자세한 역사를 들어보아요.",
+    guideLine1: "위 이미지를 캡쳐해서 스토어에서 인증해주세요!",
+    guideLine2: "3장 모두 모으면 엄청난 선물이 기다리고 있습니다.",
+    guideLine3: "힘드시다면 투어를 중단하셔도 선물은 있으니 안심하세요!",
+    infoText: "수원 화령전은 대한민국 경기도 수원시 팔달구 신풍로23번길 34에 있는 조선시대의 제사유적으로, 순조가 정조의 어진을 봉안하고 제사를 지내던 곳이다. 옆에 화성행궁이 있다.",
+    nav1: "안녕하세요 길",
+    nav2: "생태교통마을",
+    nav3: "행등지기 팝업",
+  },
+  en: {
+    subtitle: "First Course of Story Orb",
+    title: "Hwareongjeon",
+    desc: "Gongbang Street is part of the Haenggung-dong mural village, known as the 'Artist Street'. It offers countless experiences and artworks! Learn more history through the tour.",
+    guideLine1: "Capture the image above and verify it at the store!",
+    guideLine2: "Collect all three and an amazing gift awaits you.",
+    guideLine3: "Even if you stop the tour, you’ll still receive a gift—no worries!",
+    infoText: "Hwareongjeon in Suwon is a Joseon-era memorial site located at 34, Sinpung-ro 23beon-gil, Paldal-gu, Suwon-si, Gyeonggi-do, Korea. King Sunjo enshrined the royal portrait of King Jeongjo here and held ancestral rites. It sits next to the Hwaseong Haenggung Palace.",
+    nav1: "Hello Road",
+    nav2: "Eco-Mobility Village",
+    nav3: "Haengdeung-jigi Pop-up",
+  },
+  "zh-CN": {
+    subtitle: "故事宝珠的第一站",
+    title: "华宁殿",
+    desc: "工坊街是行宫洞壁画村的一部分，被称为“艺术家街”。这里有许多体验元素和作品！通过旅行来了解更多历史吧。",
+    guideLine1: "请截取上方图片并在门店完成认证！",
+    guideLine2: "集齐三张即可获得超赞礼物。",
+    guideLine3: "即使中途结束行程，也一样能领取礼物，请放心！",
+    infoText: "水原华宁殿位于韩国京畿道水原市八达区新丰路23街34号，是朝鲜时代的祭祀遗址。这里曾供奉着纯祖安置的正祖御容并举行祭祀。旁边就是华城行宫。",
+    nav1: "你好之路",
+    nav2: "生态交通村",
+    nav3: "行灯之友快闪店",
+  },
+};
+
+function setLanguage(lang) {
+  try {
+    const dict = i18n[lang] || i18n.ko;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) {
+        el.textContent = dict[key];
+      } else {
+        el.textContent = i18n.ko[key] || "";
+      }
+    });
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+    });
+    localStorage.setItem("lang", lang);
+  } catch (err) {
+    console.error("Language switch failed", err);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const saved = localStorage.getItem("lang") || "ko";
+  setLanguage(saved);
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const lang = btn.dataset.lang;
+      setLanguage(lang);
+    });
+  });
+});
